@@ -2,8 +2,46 @@
 
 import Link from "next/link";
 import React from "react";
+import { Leaf, HeartPulse, Activity, Stethoscope } from "lucide-react";
+
 
 export default function DiseaseCarousel() {
+
+  const careItems = [
+  {
+    label: "Ayurvedic Care",
+    title: "Ayurveda",
+    desc: "Traditional Ayurvedic care focused on balance, wellness and root-cause management.",
+    icon: Leaf,
+    color: "#831843",
+    bg: "#FDF2F8",
+  },
+  {
+    label: "Individual Care",
+    title: "Personalized Care",
+    desc: "Treatment plans thoughtfully tailored to your individual health needs and goals.",
+    icon: HeartPulse,
+    color: "#831843",
+    bg: "#FDF2F8",
+  },
+  {
+    label: "Integrated Care",
+    title: "Integrated Healthcare",
+    desc: "Ayurvedic and modern approaches brought together under professional doctor guidance.",
+    icon: Activity,
+    color: "#B45309",
+    bg: "#FFFBEB",
+  },
+  {
+    label: "Medical Care",
+    title: "Modern Medicine",
+    desc: "Modern medical guidance supporting appropriate diagnosis and comprehensive care.",
+    icon: Stethoscope,
+    color: "#047857",
+    bg: "#ECFDF5",
+  },
+];
+
   return (
     <section className="relative overflow-hidden bg-[#FDF2F8]">
 
@@ -11,15 +49,15 @@ export default function DiseaseCarousel() {
       <div className="absolute -top-32 -left-32 w-80 h-80 rounded-full bg-[#831843]/5 blur-3xl" />
       <div className="absolute -bottom-40 right-0 w-96 h-96 rounded-full bg-[#047857]/5 blur-3xl" />
 
-      <div className="relative max-w-full mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="relative max-w-7xl mx-auto px-2 sm:px-8 lg:px-5">
 
-        <div className="min-h-[620px] lg:min-h-[650px] grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-4">
+        <div className="min-h-[200px] lg:min-h-[200px] grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-4">
 
           {/* =====================================================
               Left CONTENT
           ====================================================== */}
 
-          <div className="lg:col-span-6 py-12 lg:py-16 z-10">
+          <div className="lg:col-span-12 py-20 lg:py-16 z-10">
 
             {/* Small badge */}
             <div className="inline-flex items-center gap-2 mb-5">
@@ -90,172 +128,128 @@ export default function DiseaseCarousel() {
           </div>
 
 
-          {/* =====================================================
-              Center — DOCTOR IMAGE
-          ====================================================== */}
-
-          <div className="lg:col-span-6 relative h-[430px] sm:h-[500px] lg:h-[490px] flex items-end justify-center">
-
-            {/* Doctor image */}
-            <img
-              src="/headerImage.png"
-              alt="Doctor at Suman Arogya"
-              className="relative z-10 rounded h-full top-0 w-auto max-w-full object-contain object-bottom drop-shadow-2xl"
-            />
-
-            {/* Doctor badge */}
-            <div className="absolute z-20 bottom-8 left-1/2 -translate-x-1/2 w-[230px] sm:w-[270px]">
-
-              <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-[#831843]/10 shadow-xl px-4 py-3 text-center">
-
-                <p className=" text-xs md:text-lg sm:text-lg font-bold uppercase tracking-[0.15em] text-[#047857]">
-                  Mr. Dinesh Kumar
-                </p>
-
-                <p className="mt-1 text-xs sm:text-base md:text-lg sm:text-lg font-black text-[#831843]">
-                  Founder & Director
-                </p>
-
-              </div>
-
-            </div>
-          </div>
       </div>
 </div>
 
-     {/* =====================================================
+  {/* =====================================================
     BOTTOM SERVICE STRIP
 ====================================================== */}
 
-<section className="relative border-t border-gray-200 bg-white">
-  <div className="mx-auto max-w-7xl">
+<section className="relative bg-[#FAFAF9] py-12 sm:py-16 lg:py-20">
+  <div className="mx-auto max-w-full px-4 sm:px-6 lg:px-8">
 
-    <div className="grid grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
 
-      {/* =================================================
-          AYURVEDA
-      ================================================== */}
-      <div
-        className="
-          group
-          border-b border-r border-gray-200
-          lg:border-b-0
-        "
-      >
+      {careItems.map(
+        ({ label, title, desc, icon: Icon, color, bg }) => (
+          <div
+            key={title}
+            className="
+              group relative overflow-hidden
+              flex items-center gap-4
+              rounded-2xl bg-white
+              px-6 py-7 sm:px-7 sm:py-8
+              text-left
+              shadow-[0_1px_4px_rgba(0,0,0,0.05)]
+              ring-1 ring-gray-100
+              transition-all duration-300
+              hover:-translate-y-1
+              hover:shadow-[0_14px_35px_rgba(0,0,0,0.08)]
+              hover:ring-gray-200
+            "
+          >
 
-        {/* Content */}
-        <div className="px-4 py-5 text-center sm:px-6 sm:py-6">
+            {/* Vertical accent strip attached strictly to the left border */}
+            <div
+              className="
+                absolute left-0 top-0 bottom-0
+                w-[3px]
+                opacity-80
+                transition-all duration-300
+                group-hover:opacity-100 group-hover:w-[4px]
+              "
+              style={{ backgroundColor: color }}
+            />
 
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#831843]">
-            Ayurvedic Care
-          </p>
+            {/* Small circular Icon aligned to the vertical center of the text block */}
+            <div
+              className="
+                flex h-11 w-11 shrink-0
+                items-center justify-center
+                rounded-full
+                transition-all duration-300
+                group-hover:scale-110
+              "
+              style={{ backgroundColor: bg }}
+            >
+              <Icon
+                size={20}
+                color={color}
+                strokeWidth={1.7}
+              />
+            </div>
 
-          <h3 className="mt-2 text-[17px] font-semibold text-[#172033] sm:text-[18px]">
-            Ayurveda
-          </h3>
+            {/* Text Content Block */}
+            <div className="min-w-0 flex-1">
 
-          <div className="mx-auto mt-3 h-[2px] w-7 rounded-full bg-[#831843]" />
+              {/* Label */}
+              <p
+                className="
+                  text-[9px] sm:text-[10px]
+                  font-bold uppercase
+                  tracking-[0.16em]
+                "
+                style={{ color }}
+              >
+                {label}
+              </p>
 
-          <p className="mx-auto mt-3 max-w-[230px] text-[12px] leading-5 text-gray-500 sm:text-[13px]">
-            Traditional and holistic care focused on long-term wellness.
-          </p>
+              {/* Title */}
+              <h3
+                className="
+                  mt-1
+                  text-[14px] sm:text-[16px] lg:text-[17px]
+                  font-semibold
+                  leading-snug
+                  text-[#172033]
+                "
+              >
+                {title}
+              </h3>
 
-        </div>
-      </div>
+              {/* Accent bar */}
+              <div
+                className="
+                  mt-2
+                  h-[2px] w-7
+                  rounded-full
+                  transition-all duration-300
+                  group-hover:w-10
+                "
+                style={{ backgroundColor: color }}
+              />
 
+              {/* Description */}
+              <p
+                className="
+                  mt-2
+                  text-[11px] sm:text-[12px]
+                  leading-5
+                  text-gray-500
+                "
+              >
+                {desc}
+              </p>
 
-      {/* =================================================
-          PERSONALIZED CARE
-      ================================================== */}
-      <div
-        className="
-          group
-          border-b border-gray-200
-          lg:border-b-0 lg:border-r
-        "
-      >
-       
-        {/* Content */}
-        <div className="px-4 py-5 text-center sm:px-6 sm:py-6">
+            </div>
 
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#831843]">
-            Individual Care
-          </p>
-
-          <h3 className="mt-2 text-[17px] font-semibold text-[#172033] sm:text-[18px]">
-            Personalized Care
-          </h3>
-
-          <div className="mx-auto mt-3 h-[2px] w-7 rounded-full bg-[#831843]" />
-
-          <p className="mx-auto mt-3 max-w-[230px] text-[12px] leading-5 text-gray-500 sm:text-[13px]">
-            Treatment plans tailored to your health needs and goals.
-          </p>
-
-        </div>
-      </div>
-
-
-      {/* =================================================
-          PHYSIOTHERAPY — CENTER
-      ================================================== */}
-      <div
-        className="
-          group
-          border-r border-gray-200
-        "
-      >
-
-        {/* Content */}
-        <div className="px-4 py-5 text-center sm:px-6 sm:py-6">
-
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B45309]">
-            Rehabilitation
-          </p>
-
-          <h3 className="mt-2 text-[17px] font-semibold text-[#172033] sm:text-[18px]">
-            Physiotherapy
-          </h3>
-
-          <div className="mx-auto mt-3 h-[2px] w-7 rounded-full bg-[#B45309]" />
-
-          <p className="mx-auto mt-3 max-w-[230px] text-[12px] leading-5 text-gray-500 sm:text-[13px]">
-            Support for pain management, mobility, strength and recovery.
-          </p>
-
-        </div>
-      </div>
-
-
-      {/* =================================================
-          MODERN MEDICINE — END
-      ================================================== */}
-      <div className="group">
-        {/* Content */}
-        <div className="px-4 py-5 text-center sm:px-6 sm:py-6">
-
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#047857]">
-            Medical Care
-          </p>
-
-          <h3 className="mt-2 text-[17px] font-semibold text-[#172033] sm:text-[18px]">
-            Modern Medicine
-          </h3>
-
-          <div className="mx-auto mt-3 h-[2px] w-7 rounded-full bg-[#047857]" />
-
-          <p className="mx-auto mt-3 max-w-[230px] text-[12px] leading-5 text-gray-500 sm:text-[13px]">
-            Medical guidance supporting accurate diagnosis and appropriate care.
-          </p>
-
-        </div>
-      </div>
+          </div>
+        )
+      )}
 
     </div>
-
   </div>
 </section>
-
 
       {/* =====================================================
           FLOATING WHATSAPP BUTTON — DESKTOP
